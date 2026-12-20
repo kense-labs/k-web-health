@@ -1,4 +1,4 @@
-namespace core;
+namespace web_health_core;
 import std;
 
 fn parse_u(s: const u8[:], a: i64, b: i64) -> i64 {

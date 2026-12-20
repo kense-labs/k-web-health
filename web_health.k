@@ -1,6 +1,6 @@
 namespace web_health;
 import std;
-import .internal.core;
+import .internal.web_health_core;
 
 struct HealthReport {
     ok:          bool = false,
@@ -32,7 +32,7 @@ fn readiness(probes: const u8[:], max_latency_ms: i64, draining: bool) -> Health
             var is_crit = false;
             var is_up = false;
             var ms: i64 = 0;
-            if !core::parse_probe(probes[start..i], is_crit, is_up, ms) {
+            if !web_health_core::parse_probe(probes[start..i], is_crit, is_up, ms) {
                 return HealthReport { ok: false, rc: 2, http_status: 503, .. };
             }
             let healthy = is_up && ms <= max_latency_ms;
