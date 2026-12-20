@@ -1,6 +1,6 @@
 # k-web-health
 
-K0453 · 存活就绪探针 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0453 · 存活就绪探针 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 服务存活与就绪探针聚合器：区分关键/可选依赖健康、延迟 SLA 预算、停服排空覆盖及 200/503 HTTP 状态映射。
 
@@ -11,7 +11,7 @@ K0453 · 存活就绪探针 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import web_health;`：
 
 ```sh
-k add kense-labs/k-web-health --version "^0.1.0"
+k add kense-labs/k-web-health --version "^0.1.1"
 k lock
 k audit
 ```
