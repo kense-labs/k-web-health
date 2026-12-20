@@ -19,5 +19,14 @@ fn main() {
     // 03: latency budget breach marks critical unhealthy
     let r4 = web_health::readiness("C:1:101", 100, false);
     assert(r4.ok && !r4.ready && r4.http_status == 503);
+    // diagnostic coverage
+    assert(web_health::health_diagnostic(0) == "ok");
+    assert(web_health::health_diagnostic(1) == "invalid_budget_or_empty_probes");
+    assert(web_health::health_diagnostic(2) == "malformed_probe_descriptor");
+    assert(web_health::health_diagnostic(99) == "unknown_health_error");
+    assert(web_health::health_diagnostic(-1) == "unknown_health_error");
+    // edge coverage
+    let e3 = web_health::readiness("C:2:10", 100, false);
+    assert(!e3.ok && e3.rc == 2);
     print("E2E OK");
 }
