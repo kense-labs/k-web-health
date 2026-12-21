@@ -11,7 +11,7 @@ struct HealthReport {
     checked:     i64  = 0,
 }
 
-fn health_diagnostic(rc: i64) -> const u8[:] {
+inline fn health_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_budget_or_empty_probes"; }
     if rc == 2 { return "malformed_probe_descriptor"; }
@@ -19,7 +19,7 @@ fn health_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // Descriptor: comma-separated "C:1:12,O:0:5"
-fn readiness(probes: const u8[:], max_latency_ms: i64, draining: bool) -> HealthReport {
+inline fn readiness(probes: const u8[:], max_latency_ms: i64, draining: bool) -> HealthReport {
     if probes.len == 0 || max_latency_ms <= 0 {
         return HealthReport { ok: false, rc: 1, http_status: 503, .. };
     }
@@ -32,7 +32,7 @@ fn readiness(probes: const u8[:], max_latency_ms: i64, draining: bool) -> Health
             var is_crit = false;
             var is_up = false;
             var ms: i64 = 0;
-            if !web_health_core::parse_probe(probes[start..i], is_crit, is_up, ms) {
+            if !web_health_core::parse_probe(web_health_core::_k_sub(probes[..], start, i), is_crit, is_up, ms) {
                 return HealthReport { ok: false, rc: 2, http_status: 503, .. };
             }
             let healthy = is_up && ms <= max_latency_ms;

@@ -1,7 +1,12 @@
 namespace web_health_core;
 import std;
 
-fn parse_u(s: const u8[:], a: i64, b: i64) -> i64 {
+inline fn _k_sub(b: const u8[:], a: i64, c: i64) -> const u8[:] {
+    let lo = if a < 0 { 0 } else if a > b.len { b.len } else { a };
+    let hi = if c < lo { lo } else if c > b.len { b.len } else { c };
+    return b[lo..hi];
+}
+inline fn parse_u(s: const u8[:], a: i64, b: i64) -> i64 {
     if a >= b { return -1; }
     var v: i64 = 0;
     for i in a..b {
@@ -14,7 +19,7 @@ fn parse_u(s: const u8[:], a: i64, b: i64) -> i64 {
 }
 
 // Parse "kind:up:ms" where kind in {C,O}, up in {0,1}
-fn parse_probe(seg: const u8[:], is_crit: bool&, is_up: bool&, lat_ms: i64&) -> bool {
+inline fn parse_probe(seg: const u8[:], is_crit: bool&, is_up: bool&, lat_ms: i64&) -> bool {
     if seg.len < 5 { return false; }
     if seg[1] != 58 || seg[3] != 58 { return false; }
     if seg[0] == 67 { is_crit = true; }
